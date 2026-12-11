@@ -74,6 +74,9 @@ model in each column is in bold. Figures and CSV tables are in [`results/`](resu
 
 ORT and TSS are means over three seeds; the other rows are single runs.
 
+![Fig. 4.1: all methods and MTL-LoRA on Rotten Tomatoes + STS-B](results/thesis_figures/fig_4_1_mtl_lora_vs_methods_rotten_stsb.png)
+*Fig. 4.1: all methods on Rotten Tomatoes + STS-B.*
+
 **IMDB + SICK-R**
 
 | Method | Sentiment F1 | Clustering ARI | STS Spearman | Retrieval P@10 | Pair bal. acc. |
@@ -84,6 +87,50 @@ ORT and TSS are means over three seeds; the other rows are single runs.
 | MI | 0.839 | 0.431 | 0.735 | 0.773 | 0.923 |
 | ADV | 0.839 | 0.456 | 0.723 | 0.786 | 0.917 |
 | Hybrid | 0.845 | 0.469 | 0.791 | 0.774 | 0.953 |
+
+![Fig. 4.2: six methods on IMDB + SICK-R](results/thesis_figures/fig_4_2_six_methods_imdb_sick.png)
+*Fig. 4.2: six methods on IMDB + SICK-R.*
+
+<details>
+<summary><b>All result figures from the thesis (Figs 3.3–3.11, Rotten Tomatoes + STS-B)</b></summary>
+
+**Fig. 3.3.** Frozen encoder vs. MTL
+
+![Fig. 3.3](results/thesis_figures/fig_3_3_mtl_before_after_rotten_stsb.png)
+
+**Fig. 3.4.** MTL vs. ORT vs. TSS (ORT/TSS: mean ± SD over three seeds)
+
+![Fig. 3.4](results/thesis_figures/fig_3_4_mtl_ort_tss_rotten_stsb.png)
+
+**Fig. 3.5.** ORT and TSS: what each block encodes, before and after LoRA
+
+![Fig. 3.5](results/thesis_figures/fig_3_5_ort_tss_leakage_rotten_stsb.png)
+
+**Fig. 3.6.** MI compared with MTL, ORT and TSS
+
+![Fig. 3.6](results/thesis_figures/fig_3_6_mtl_mi_ort_tss_rotten_stsb.png)
+
+**Fig. 3.7.** MI: what each block encodes, before and after LoRA
+
+![Fig. 3.7](results/thesis_figures/fig_3_7_mi_leakage_rotten_stsb.png)
+
+**Fig. 3.8.** ADV compared with the previous methods
+
+![Fig. 3.8](results/thesis_figures/fig_3_8_adv_vs_methods_rotten_stsb.png)
+
+**Fig. 3.9.** ADV: what each block encodes, before and after LoRA
+
+![Fig. 3.9](results/thesis_figures/fig_3_9_adv_leakage_rotten_stsb.png)
+
+**Fig. 3.10.** Hybrid compared with all methods
+
+![Fig. 3.10](results/thesis_figures/fig_3_10_hybrid_vs_methods_rotten_stsb.png)
+
+**Fig. 3.11.** Hybrid: what each block encodes, before and after LoRA
+
+![Fig. 3.11](results/thesis_figures/fig_3_11_hybrid_leakage_rotten_stsb.png)
+
+</details>
 
 In short:
 
