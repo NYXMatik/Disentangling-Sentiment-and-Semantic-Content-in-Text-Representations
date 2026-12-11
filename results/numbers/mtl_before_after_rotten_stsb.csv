@@ -1,0 +1,14 @@
+task,metric,before_frozen,after_mtl,delta
+semantic_similarity,pearson,0.8274,0.8414,0.0140
+semantic_similarity,spearman,0.8203,0.8433,0.0229
+sentiment_classification,accuracy,0.7505,0.8293,0.0788
+sentiment_classification,macro_f1,0.7505,0.829,0.0785
+sentiment_clustering,ari,-0.0004,0.3828,0.3831
+sentiment_clustering,nmi,0.0004,0.3203,0.3199
+sentiment_retrieval,precision_at_1,0.6595,0.7983,0.1388
+sentiment_retrieval,precision_at_5,0.6336,0.7942,0.1606
+sentiment_retrieval,precision_at_10,0.6224,0.7963,0.1739
+sentiment_retrieval,precision_at_20,0.6069,0.7949,0.1880
+similarity_pair_classification,auroc,0.9601,0.97,0.0100
+similarity_pair_classification,balanced_accuracy,0.9024,0.9198,0.0174
+similarity_pair_classification,macro_f1,0.9022,0.9233,0.0210

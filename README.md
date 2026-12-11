@@ -1,0 +1,81 @@
+# Disentangling Sentiment and Semantic Content in Text Representations
+
+This repository contains the experiments for my Master of Science thesis in **Computer Science
+and Intelligent Systems** at the [AGH University of Krakow](https://www.agh.edu.pl/en)
+(Faculty of Electrical Engineering, Automatics, Computer Science and Biomedical Engineering),
+written under the supervision of
+[Prof. Marcin Szpyrka](https://home.agh.edu.pl/~mszpyrka/).
+
+**Author:** Mateusz Janowski · **Year:** 2026 · **Thesis:** [`thesis/`](thesis/)
+
+## What the thesis is about
+
+A sentence embedding usually encodes both *what* a text says (its semantic content) and *how
+the writer feels* about it (its sentiment). Because both properties live in the same vector,
+improving one of them can interfere with the other. The thesis asks whether it helps to store
+them separately: can a sentence embedding be split into a **semantic block** and a
+**sentiment block** that keep the information each task needs, and does such a separation
+beat a single shared representation trained on both tasks?
+
+**Setup.** A pretrained Sentence-BERT encoder
+([`all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), 384
+dimensions) is kept frozen. A learned transformation *Q* splits its embedding into a 320-d
+semantic block and a 64-d sentiment block, and each block is then specialized with its own
+LoRA adapter. The methods compared are:
+
+| Method | Idea |
+|---|---|
+| **MTL** | Multi-task learning: one shared, fully fine-tuned encoder for both tasks (reference) |
+| **TSS** | Task-Supervised Split: the same split and supervision, without any separation constraint (control) |
+| **ORT** | Orthogonal transformation: *Q* is kept orthogonal, so the two blocks are geometrically separate |
+| **MI** | Mutual-information penalty (CLUB-style upper bound) between the two blocks |
+| **ADV** | Adversarial predictors with gradient reversal that try to read one task from the other block |
+| **Hybrid** | ORT + MI + ADV combined |
+| **MTL-LoRA** | Shared-LoRA multi-task baseline with a frozen encoder (added in the discussion) |
+
+**Evaluation.** Every representation is tested on five downstream tasks: sentiment
+classification (macro-F1), sentiment clustering (ARI), semantic textual similarity
+(Spearman), sentiment retrieval (Precision@10) and similarity-pair classification (balanced
+accuracy). Block-level probes also measure **information leakage**, i.e. how much sentiment
+can still be read from the semantic block and vice versa.
+
+**Data.** Two dataset pairs, each combining a sentiment dataset with a semantic-similarity dataset:
+
+- Rotten Tomatoes + STS Benchmark (main experiments)
+- IMDB + SICK-R (additional comparison)
+
+**Main finding.** Across both dataset pairs, none of the disentanglement methods gave a
+consistent advantage over shared multi-task learning. The comparison with TSS shows that *how*
+the separation is encouraged clearly matters, and some methods beat the frozen-encoder
+MTL-LoRA baseline on individual tasks. Overall, keeping useful shared information
+appears more promising than enforcing a strict separation.
+
+## Repository structure
+
+```text
+notebooks/          experiment notebooks 01–09, one per method and dataset pair
+results/
+  thesis_figures/   result figures exactly as they appear in the thesis
+  numbers/          the reported results as CSV tables
+thesis/             the thesis (PDF)
+papers/             key papers the thesis builds on (SBERT, SimCSE, STS, MTL, disentanglement)
+```
+
+- [`notebooks/`](notebooks/README.md): self-contained Google Colab notebooks. 01–02 analyse the frozen
+  encoder, 03 trains the MTL baseline, 04–07 implement the disentanglement methods, 08 runs all
+  methods in one pipeline and 09 adds the MTL-LoRA baseline.
+- [`results/`](results/README.md): the final figures and numbers from the thesis, each linked to the
+  notebook it comes from.
+
+## Running the experiments
+
+Open a notebook in [Google Colab](https://colab.research.google.com/) and choose
+*Runtime → Run all*. Each notebook does the following itself:
+
+- installs the packages it needs;
+- downloads the datasets and the encoder from the Hugging Face Hub;
+- fixes the random seed (42);
+- saves its configuration together with the results.
+
+Notebooks 01–02 also run on a CPU. Notebooks 03–09 need a GPU runtime. The main libraries
+are PyTorch, Hugging Face Transformers / Datasets, Sentence-Transformers and scikit-learn.

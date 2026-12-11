@@ -1,0 +1,9 @@
+method,notebook,sentiment_macro_f1,sentiment_clustering_ari,sts_spearman,sentiment_retrieval_p_at_10,similarity_pair_balanced_accuracy,note
+Frozen SBERT,01/02 + 03 (before),0.7505,-0.0004,0.8203,0.6224,0.9024,single run
+MTL,03,0.829,0.3828,0.8433,0.7963,0.9198,single run
+ORT,04,0.8161,0.3477,0.8352,0.7381,0.913,mean over seeds 42/123/2026 (thesis Fig 3.4)
+TSS,04,0.8002,0.3492,0.8293,0.7353,0.9148,mean over seeds 42/123/2026 (thesis Fig 3.4)
+MI,05,0.8133,0.3898,0.8264,0.7499,0.9203,single run
+ADV,06,0.8058,0.3781,0.8294,0.7504,0.9146,single run
+Hybrid,07,0.8038,0.3399,0.8361,0.7395,0.9314,single run
+MTL-LoRA,09,0.8188,0.3554,0.8403,0.7795,0.9151,single run

@@ -1,0 +1,15 @@
+notebook,task,split,metric,value
+01,sentiment_probe,validation,macro_f1_C=0.01,0.7737
+01,sentiment_probe,validation,macro_f1_C=0.1 (selected),0.7814
+01,sentiment_probe,validation,macro_f1_C=1,0.7767
+01,sentiment_probe,validation,macro_f1_C=10,0.772
+01,sentiment_probe,test,accuracy,0.7505
+01,sentiment_probe,test,macro_f1,0.7505
+01,majority_baseline,test,accuracy,0.5
+01,majority_baseline,test,macro_f1,0.3333
+02,sts_cosine,train,pearson,0.8349
+02,sts_cosine,train,spearman,0.81
+02,sts_cosine,validation,pearson,0.8696
+02,sts_cosine,validation,spearman,0.8671
+02,sts_cosine,test,pearson,0.8274
+02,sts_cosine,test,spearman,0.8203
