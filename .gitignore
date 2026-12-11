@@ -29,7 +29,6 @@ results/*
 # Keep directory placeholders
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-!results/README.md
 !results/numbers/
 !results/thesis_figures/
 

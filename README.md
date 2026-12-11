@@ -61,11 +61,11 @@ thesis/             the thesis (PDF)
 papers/             key papers the thesis builds on (SBERT, SimCSE, STS, MTL, disentanglement)
 ```
 
-- [`notebooks/`](notebooks/README.md): self-contained Google Colab notebooks. 01–02 analyse the frozen
-  encoder, 03 trains the MTL baseline, 04–07 implement the disentanglement methods, 08 runs all
-  methods in one pipeline and 09 adds the MTL-LoRA baseline.
-- [`results/`](results/README.md): the final figures and numbers from the thesis, each linked to the
-  notebook it comes from.
+Notebooks are named `NN_<Method>_<DatasetPair>_COLAB.ipynb`: 01–02 analyse the frozen encoder,
+03 trains the MTL baseline, 04–07 implement the disentanglement methods (ORT/TSS, MI, ADV,
+Hybrid), 08 runs all methods in one pipeline and 09 adds the MTL-LoRA baseline. The saved
+outputs are those reported in the thesis. Four notebooks have not been run yet: 06, 07 and 09
+for IMDB + SICK-R, and 08 for Rotten Tomatoes + STS-B. They complete the second dataset pair.
 
 ## Running the experiments
 
