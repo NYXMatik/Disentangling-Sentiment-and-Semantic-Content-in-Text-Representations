@@ -50,6 +50,9 @@ the separation is encouraged clearly matters, and some methods beat the frozen-e
 MTL-LoRA baseline on individual tasks. Overall, keeping useful shared information
 appears more promising than enforcing a strict separation.
 
+A more detailed description of the methods, the experimental setup and the results can be
+found in the [thesis](thesis/).
+
 ## Repository structure
 
 ```text
@@ -69,13 +72,23 @@ for IMDB + SICK-R, and 08 for Rotten Tomatoes + STS-B. They complete the second 
 
 ## Running the experiments
 
-Open a notebook in [Google Colab](https://colab.research.google.com/) and choose
-*Runtime → Run all*. Each notebook does the following itself:
+1. Open a notebook in [Google Colab](https://colab.research.google.com/): *File → Upload
+   notebook*, or *File → Open notebook → GitHub* and paste the link to this repository.
+2. Choose *Runtime → Run all*. Each notebook installs the packages it needs, downloads the
+   datasets and the encoder from the Hugging Face Hub, and saves its configuration together
+   with the results.
 
-- installs the packages it needs;
-- downloads the datasets and the encoder from the Hugging Face Hub;
-- fixes the random seed (42);
-- saves its configuration together with the results.
+The main libraries are PyTorch, Hugging Face Transformers / Datasets, Sentence-Transformers
+and scikit-learn.
 
-Notebooks 01–02 also run on a CPU. Notebooks 03–09 need a GPU runtime. The main libraries
-are PyTorch, Hugging Face Transformers / Datasets, Sentence-Transformers and scikit-learn.
+### Setting up a GPU in Colab
+
+Notebooks 01–02 also run on a CPU. Notebooks 03–09 need a GPU. Set it up before running:
+
+1. In Colab, open *Runtime → Change runtime type*.
+2. Under *Hardware accelerator*, select a GPU, for example **T4 GPU** (free tier) or **A100 GPU**
+   (Colab Pro), and click *Save*.
+3. Check that the GPU is visible by running `!nvidia-smi` in a code cell. It should print the
+   GPU name.
+
+Changing the runtime type restarts the session. Choose the GPU first, then run the notebook.
