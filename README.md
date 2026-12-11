@@ -53,6 +53,51 @@ appears more promising than enforcing a strict separation.
 A more detailed description of the methods, the experimental setup and the results can be
 found in the [thesis](thesis/).
 
+## Results
+
+Test-set scores (higher is better; best trained model per column in bold). Figures and CSV
+tables are in [`results/`](results/).
+
+**Rotten Tomatoes + STS-B**
+
+| Method | Sentiment F1 | Clustering ARI | STS Spearman | Retrieval P@10 | Pair bal. acc. |
+|---|---|---|---|---|---|
+| Frozen SBERT (no training) | 0.7505 | -0.0004 | 0.8203 | 0.6224 | 0.9024 |
+| MTL | **0.8290** | 0.3828 | **0.8433** | **0.7963** | 0.9198 |
+| ORT | 0.8161 | 0.3477 | 0.8352 | 0.7381 | 0.9130 |
+| TSS | 0.8002 | 0.3492 | 0.8293 | 0.7353 | 0.9148 |
+| MI | 0.8133 | **0.3898** | 0.8264 | 0.7499 | 0.9203 |
+| ADV | 0.8058 | 0.3781 | 0.8294 | 0.7504 | 0.9146 |
+| Hybrid | 0.8038 | 0.3399 | 0.8361 | 0.7395 | **0.9314** |
+| MTL-LoRA | 0.8188 | 0.3554 | 0.8403 | 0.7795 | 0.9151 |
+
+ORT and TSS are means over three seeds; the other rows are single runs.
+
+**IMDB + SICK-R**
+
+| Method | Sentiment F1 | Clustering ARI | STS Spearman | Retrieval P@10 | Pair bal. acc. |
+|---|---|---|---|---|---|
+| MTL | **0.8592** | **0.5159** | **0.8239** | **0.8333** | **0.9556** |
+| ORT | 0.8461 | 0.4875 | 0.7836 | 0.7933 | 0.9548 |
+| TSS | 0.8235 | 0.4088 | 0.7438 | 0.7523 | 0.9280 |
+| MI | 0.8385 | 0.4307 | 0.7349 | 0.7728 | 0.9233 |
+| ADV | 0.8386 | 0.4557 | 0.7232 | 0.7856 | 0.9171 |
+| Hybrid | 0.8451 | 0.4693 | 0.7909 | 0.7737 | 0.9529 |
+
+In short:
+
+- Training on both tasks gives the frozen encoder a much better sentiment structure. For
+  example, sentiment clustering ARI rises from about 0 to 0.38 with MTL, while STS improves
+  slightly.
+- Fully fine-tuned MTL is the strongest model overall. It is best on three of five tasks on
+  Rotten Tomatoes + STS-B and on all five on IMDB + SICK-R.
+- No disentanglement method wins consistently. On Rotten Tomatoes + STS-B, MI is best on
+  clustering and Hybrid on similarity-pair classification. ORT, MI, ADV and Hybrid each beat
+  the unconstrained TSS split on most tasks, so *how* the separation is enforced matters.
+- MTL-LoRA also keeps the encoder frozen, which makes it a closer reference. Against it, MI,
+  ADV and Hybrid do better on clustering or pair classification. MTL-LoRA stays ahead on
+  sentiment F1 and STS.
+
 ## Repository structure
 
 ```text
