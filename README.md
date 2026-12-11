@@ -55,8 +55,9 @@ found in the [thesis](thesis/).
 
 ## Results
 
-Test-set scores (higher is better; best trained model per column in bold). Figures and CSV
-tables are in [`results/`](results/).
+Test-set scores as reported in the thesis: Fig. 3.3 for the frozen encoder, Fig. 4.1 for
+Rotten Tomatoes + STS-B and Fig. 4.2 for IMDB + SICK-R. Higher is better, and the best trained
+model in each column is in bold. Figures and CSV tables are in [`results/`](results/).
 
 **Rotten Tomatoes + STS-B**
 
@@ -66,7 +67,7 @@ tables are in [`results/`](results/).
 | MTL | **0.8290** | 0.3828 | **0.8433** | **0.7963** | 0.9198 |
 | ORT | 0.8161 | 0.3477 | 0.8352 | 0.7381 | 0.9130 |
 | TSS | 0.8002 | 0.3492 | 0.8293 | 0.7353 | 0.9148 |
-| MI | 0.8133 | **0.3898** | 0.8264 | 0.7499 | 0.9203 |
+| MI | 0.8130 | **0.3900** | 0.8260 | 0.7500 | 0.9200 |
 | ADV | 0.8058 | 0.3781 | 0.8294 | 0.7504 | 0.9146 |
 | Hybrid | 0.8038 | 0.3399 | 0.8361 | 0.7395 | **0.9314** |
 | MTL-LoRA | 0.8188 | 0.3554 | 0.8403 | 0.7795 | 0.9151 |
@@ -77,12 +78,12 @@ ORT and TSS are means over three seeds; the other rows are single runs.
 
 | Method | Sentiment F1 | Clustering ARI | STS Spearman | Retrieval P@10 | Pair bal. acc. |
 |---|---|---|---|---|---|
-| MTL | **0.8592** | **0.5159** | **0.8239** | **0.8333** | **0.9556** |
-| ORT | 0.8461 | 0.4875 | 0.7836 | 0.7933 | 0.9548 |
-| TSS | 0.8235 | 0.4088 | 0.7438 | 0.7523 | 0.9280 |
-| MI | 0.8385 | 0.4307 | 0.7349 | 0.7728 | 0.9233 |
-| ADV | 0.8386 | 0.4557 | 0.7232 | 0.7856 | 0.9171 |
-| Hybrid | 0.8451 | 0.4693 | 0.7909 | 0.7737 | 0.9529 |
+| MTL | **0.859** | **0.516** | **0.824** | **0.833** | **0.956** |
+| ORT | 0.846 | 0.488 | 0.784 | 0.793 | 0.955 |
+| TSS | 0.824 | 0.409 | 0.744 | 0.752 | 0.928 |
+| MI | 0.839 | 0.431 | 0.735 | 0.773 | 0.923 |
+| ADV | 0.839 | 0.456 | 0.723 | 0.786 | 0.917 |
+| Hybrid | 0.845 | 0.469 | 0.791 | 0.774 | 0.953 |
 
 In short:
 
